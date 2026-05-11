@@ -1,0 +1,39 @@
+# Optional imbalance-control ablation beyond the three required losses.
+experiment:
+  name: unet_weighted_ce
+  output_dir: ./outputs
+  seed: 42
+  device: auto
+
+data:
+  data_dir: ./data
+  image_size: 256
+  batch_size: 8
+  num_workers: 4
+  val_ratio: 0.15
+  seed: 42
+
+model:
+  in_channels: 3
+  num_classes: 3
+  base_channels: 32
+
+optim:
+  epochs: 50
+  lr: 0.001
+  min_lr: 0.000001
+  weight_decay: 0.0001
+  amp: true
+
+loss:
+  name: ce
+  # Approximate weights for pet/background/boundary; tune after inspecting pixel histograms.
+  class_weights: [1.0, 1.0, 2.0]
+
+logging:
+  wandb: true
+  project: pet-unet-segmentation
+  entity: null
+  mode: null
+  image_log_interval: 5
+  tags: [unet, oxford-pet, weighted-ce]
