@@ -1,0 +1,12 @@
+[project]
+name = "visdrone-yolo-mot"
+version = "0.1.0"
+description = "VisDrone YOLOv8 detection, video multi-object tracking, occlusion analysis and line counting."
+requires-python = ">=3.9"
+readme = "README.md"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

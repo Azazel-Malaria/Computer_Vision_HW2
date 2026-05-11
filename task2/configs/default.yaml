@@ -1,0 +1,49 @@
+seed: 42
+
+paths:
+  data_root: ./data
+  output_root: ./outputs
+  run_root: ./runs
+
+dataset:
+  name: VisDrone2019-DET
+  auto_download: true
+  force_prepare: false
+  include_test_dev: false
+
+model:
+  pretrained: yolov8n.pt
+  imgsz: 640
+
+train:
+  epochs: 50
+  batch: 16
+  workers: 8
+  device: 0
+  optimizer: SGD
+  lr0: 0.005
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  patience: 20
+  amp: true
+  close_mosaic: 10
+  project_name: visdrone_yolov8n
+
+track:
+  tracker: bytetrack.yaml
+  conf: 0.25
+  iou: 0.50
+  max_det: 300
+  save_fps: null
+
+counting:
+  # null means using the vertical middle line of the input video.
+  # Otherwise use [x1, y1, x2, y2].
+  default_line: null
+
+wandb:
+  enabled: true
+  project: cv-hw-visdrone
+  entity: null
+  run_name: yolov8n_visdrone
