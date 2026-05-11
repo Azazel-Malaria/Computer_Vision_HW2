@@ -1,6 +1,5 @@
-# Computer Vision Homework Code Structure and Running Commands
+# Computer Vision Homework 2
 
-This README summarizes the folder structure and required running commands for the three tasks: `task1`, `task2`, and `task3`.
 
 ---
 
@@ -44,8 +43,6 @@ task1/
 Create and activate the environment:
 
 ```bash
-conda create -n pet_hw2 python=3.10 -y
-conda activate pet_hw2
 pip install -r requirements.txt
 ```
 
@@ -55,40 +52,27 @@ Optional wandb login:
 wandb login
 ```
 
-Train the default ResNet-18 baseline:
+Test hyperparams:
+
+```bash
+python tools/train.py --config configs/hparam/resnet18_ep10_lr1e-3_adam.yaml
+python tools/train.py --config configs/hparam/resnet18_ep20_lr1e-3_adam.yaml
+python tools/train.py --config configs/hparam/resnet18_ep30_lr1e-3_adam.yaml
+python tools/train.py --config configs/hparam/resnet18_ep30_lr1e-3_sgd.yaml
+python tools/train.py --config configs/hparam/resnet18_ep30_lr1e-4_adam.yaml
+python tools/train.py --config configs/hparam/resnet18_ep30_lr5e-4_adam.yaml
+```
+
+Run all baselines:
 
 ```bash
 python tools/train.py --config configs/resnet18_baseline.yaml
-```
-
-Train all required model variants:
-
-```bash
-bash scripts/run_all.sh
-```
-
-Evaluate a trained checkpoint:
-
-```bash
-python tools/evaluate.py \
-  --config configs/resnet18_baseline.yaml \
-  --checkpoint outputs/resnet18_baseline_pretrained/best.pt \
-  --split test
-```
-
-Run single-image inference:
-
-```bash
-python tools/infer_image.py \
-  --config configs/resnet18_baseline.yaml \
-  --checkpoint outputs/resnet18_baseline_pretrained/best.pt \
-  --image /path/to/pet.jpg
-```
-
-Run without wandb:
-
-```bash
-python tools/train.py --config configs/resnet18_baseline.yaml --no-wandb
+python tools/train.py --config configs/resnet34_baseline.yaml
+python tools/train.py --config configs/resnet18_scratch.yaml
+python tools/train.py --config configs/resnet18_se.yaml
+python tools/train.py --config configs/resnet18_cbam.yaml
+python tools/train.py --config configs/vit_tiny.yaml
+python tools/train.py --config configs/swin_t.yaml
 ```
 
 ---
@@ -220,16 +204,8 @@ task3/
 Create and activate the environment:
 
 ```bash
-conda create -n petseg python=3.10 -y
-conda activate petseg
 pip install -r requirements.txt
 wandb login
-```
-
-Optional offline wandb mode:
-
-```bash
-export WANDB_MODE=offline
 ```
 
 Train with Cross-Entropy Loss:
@@ -248,37 +224,4 @@ Train with Cross-Entropy + Dice Loss:
 
 ```bash
 python scripts/train.py --config configs/ce_dice.yaml --run-name unet_ce_dice --wandb
-```
-
-Train the additional Weighted Cross-Entropy baseline:
-
-```bash
-python scripts/train.py --config configs/weighted_ce.yaml --run-name unet_weighted_ce --wandb
-```
-
-Run a quick debug check without wandb:
-
-```bash
-python scripts/train.py --config configs/debug.yaml --run-name unet_debug --no-wandb
-```
-
-Evaluate the best checkpoint on the validation set:
-
-```bash
-python scripts/evaluate.py --checkpoint outputs/unet_ce_dice/best.pt --split val
-```
-
-Evaluate the best checkpoint on the test set:
-
-```bash
-python scripts/evaluate.py --checkpoint outputs/unet_ce_dice/best.pt --split test
-```
-
-Save prediction visualizations:
-
-```bash
-python scripts/visualize.py \
-  --checkpoint outputs/unet_ce_dice/best.pt \
-  --split val \
-  --output outputs/unet_ce_dice/prediction_grid.png
 ```
